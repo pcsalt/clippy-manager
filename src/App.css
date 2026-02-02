@@ -1,0 +1,296 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  background: #1e1e1e;
+}
+
+/* Overlay Mode - Simple display */
+.overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 8px;
+  background: #1e1e1e;
+}
+
+.overlay-content {
+  background: #1e1e1e;
+  border-radius: 8px;
+  padding: 12px 20px;
+  width: 100%;
+}
+
+.overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.overlay-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.overlay-counter {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.overlay-text {
+  font-size: 14px;
+  color: #fff;
+  line-height: 1.4;
+  word-break: break-word;
+  white-space: pre-wrap;
+  max-height: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
+}
+
+.overlay-empty {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Full window mode styles (for tray icon click) */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clear-button {
+  padding: 4px 8px;
+  font-size: 11px;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clear-button:hover:not(:disabled) {
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+  color: white;
+}
+
+.clear-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Search Bar */
+.search-bar {
+  position: relative;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.search-input {
+  width: 100%;
+  padding: 6px 28px 6px 8px;
+  font-size: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  border-color: var(--accent-color);
+}
+
+.search-input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.search-clear {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+}
+
+.search-clear:hover {
+  color: var(--text-primary);
+}
+
+/* Clipboard List */
+.clipboard-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.clipboard-list-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.clipboard-list-empty p {
+  margin: 2px 0;
+}
+
+.clipboard-list-empty .hint {
+  font-size: 11px;
+  color: var(--text-placeholder);
+}
+
+/* Clipboard Item */
+.clipboard-item {
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.clipboard-item:hover {
+  border-color: var(--accent-color);
+  background-color: var(--bg-hover);
+}
+
+.clipboard-item.selected {
+  border-color: var(--accent-color);
+  background-color: var(--bg-selected);
+  border-width: 2px;
+  padding: 7px 9px;
+}
+
+.clipboard-item-content {
+  margin-bottom: 4px;
+}
+
+.clipboard-item-content pre {
+  margin: 0;
+  font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-primary);
+}
+
+.clipboard-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clipboard-item-time {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.clipboard-item-delete {
+  padding: 2px 6px;
+  font-size: 10px;
+  background-color: transparent;
+  border: none;
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.1s ease;
+}
+
+.clipboard-item:hover .clipboard-item-delete {
+  opacity: 1;
+}
+
+.clipboard-item-delete:hover {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+/* Footer */
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.shortcut-hint kbd {
+  display: inline-block;
+  padding: 1px 4px;
+  font-size: 9px;
+  font-family: inherit;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+}
+
+.item-count {
+  font-weight: 500;
+}
+
+/* Error Message */
+.error-message {
+  padding: 8px 12px;
+  background-color: var(--danger-bg);
+  color: var(--danger-color);
+  font-size: 12px;
+  border-bottom: 1px solid var(--danger-color);
+}
